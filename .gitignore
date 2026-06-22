@@ -1,0 +1,9 @@
+# Python virtual environment (large, regenerable)
+.venv/
+
+# IDE / OS cruft
+.idea/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store

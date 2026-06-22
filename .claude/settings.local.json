@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python --version)",
+      "Bash(.venv/bin/python -c \"import pandas, numpy, matplotlib, seaborn; print\\('pandas', pandas.__version__\\); print\\('numpy', numpy.__version__\\); print\\('matplotlib', matplotlib.__version__\\); print\\('seaborn', seaborn.__version__\\)\")",
+      "Bash(.venv/bin/python -)",
+      "Bash(.venv/bin/python -m pip install --quiet nbconvert nbformat nbclient)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(.venv/bin/python -c \"import nbformat, nbconvert, nbclient; print\\('nbformat', nbformat.__version__, 'nbconvert', nbconvert.__version__, 'nbclient', nbclient.__version__\\)\")",
+      "Bash(.venv/bin/python -c \"import nbformat, nbconvert, nbclient; print\\('nbformat', nbformat.__version__, '| nbconvert', nbconvert.__version__, '| nbclient', nbclient.__version__\\)\")",
+      "Bash(.venv/bin/python /tmp/build_nb.py)",
+      "Bash(.venv/bin/python /tmp/insert_cutoff.py)",
+      "Bash(.venv/bin/jupyter nbconvert *)"
+    ]
+  }
+}
