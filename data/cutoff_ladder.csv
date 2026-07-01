@@ -1,0 +1,5 @@
+cutoff,max_gap_frac,min_occupancy,positions_kept,meaning
+no gaps,0.0,1.0,36,"exact-zero front: present in every receptor, no deletions (universal core)"
+>99.5% full,0.005,0.995,168,just past the tall front spike: positions essentially universal
+>94% full,0.06,0.94,212,the filled cluster's centre (k-means ≈0.055): the bulk of the well-occupied group
+>50% full,0.5,0.5,279,the valley between the clusters (Otsu/k-means ≈0.5): majority rule
