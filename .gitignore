@@ -13,3 +13,7 @@ __pycache__/
 
 # Office lock / owner temp files (created while a doc is open)
 ~$*
+
+# Local working notes (kept out of git by request)
+handoff.md
+bandyt_meeting_prep.md
