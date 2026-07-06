@@ -22,15 +22,16 @@ Each of these exists four times, one per cutoff (e.g. `mi_nogaps.csv`, `mi_occ50
 
 | File pattern | What it is |
 |---|---|
-| `binned_<cutoff>.csv` | The alignment recoded into the 7 states (0 = gap … 6 = special). Rows = sequences, columns = positions. |
+| `binned_<cutoff>.csv` | The alignment recoded into the 7 states (0 = any non-residue: gap/NA/X/B … 6 = special). Rows = sequences (first column is `sequence_id`), columns = positions. |
 | `state_probs_<cutoff>.csv` | Per-position probability of each of the 7 classes — the Bayesian network's node priors. |
 | `mi_<cutoff>.csv` | The full position × position mutual-information matrix (how much every pair coordinates). |
 | `mi_strong_<cutoff>.csv` | Just the strongly coordinated pairs (MI > 0.2) — the interesting hits, strongest first. |
 | `mi_across_cutoffs.csv` | A single summary table comparing all four cutoffs (one row each). |
-| `bandyt_input_<cutoff>.csv` | Copies of `binned_<cutoff>.csv` with clean, position-only column headers (e.g. `3x50`, region name removed). These are the files BaNDyT reads. |
+| `bandyt_input_<cutoff>.csv` | `binned_<cutoff>.csv` prepared for BaNDyT: the `sequence_id` column dropped and clean, position-only column headers (e.g. `3x50`, region name removed). These are the files BaNDyT reads. |
 
-Note: `bandyt_input_*` and `binned_*` are the same data — only the column headers differ. That
-duplication is temporary; once the BaNDyT input format is confirmed, they'll be merged into one set.
+Note: `bandyt_input_*` is `binned_*` with the `sequence_id` column dropped and region names stripped
+from the headers (the BaNDyT input format the mentor confirmed). Both sets are regenerated together by
+`step2_arity_binning.ipynb`, so they stay in sync.
 
 ## For the BaNDyT meeting, you only need
 
